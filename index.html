@@ -1219,18 +1219,45 @@
         el.innerHTML = `
       <span class="bl absolute z-10"></span><span class="br absolute z-10"></span>
       <div class="relative aspect-[4/5] ${p.size === 'wide' ? 'lg:aspect-[16/10]' : ''} bg-center bg-cover flex items-center justify-center overflow-hidden" style="background-image:url('${p.thumbnail}')">
-        <div class="absolute inset-0 bg-ink/35 group-hover:bg-ink/55 transition-colors duration-500"></div>
-        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-ink via-transparent to-transparent"></div>
-        <div class="relative w-14 h-14 rounded-full border border-orange/60 bg-ink/40 backdrop-blur-sm flex items-center justify-center opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500">
+        ${p.videoSrc ? `<video class="card-preview-video absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 pointer-events-none" muted loop playsinline preload="none" disablePictureInPicture></video>` : ''}
+        <div class="card-dim absolute inset-0 bg-ink/35 group-hover:bg-ink/20 transition-colors duration-500"></div>
+        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-ink/80 via-transparent to-transparent"></div>
+        <div class="card-play-icon relative w-14 h-14 rounded-full border border-orange/60 bg-ink/40 backdrop-blur-sm flex items-center justify-center opacity-80 group-hover:scale-110 transition-all duration-500">
           <svg class="w-5 h-5 text-orange ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         </div>
-        <span class="absolute top-3 left-3 eyebrow text-[10px] text-bone/90">CLIP_0${p.id}</span>
+        <span class="absolute top-3 left-3 eyebrow text-[10px] text-bone/90 z-[2]">CLIP_0${p.id}</span>
       </div>
       <div class="p-5">
         <div class="eyebrow text-orange text-[10px] mb-2">${p.category.toUpperCase()}</div>
         <h3 class="serif text-lg leading-snug">${p.title}</h3>
       </div>
     `;
+        const previewVid = el.querySelector('.card-preview-video');
+        const playIcon = el.querySelector('.card-play-icon');
+        if (previewVid && p.videoSrc) {
+          previewVid.addEventListener('playing', () => {
+            if (el.dataset.hovering === '1') {
+              previewVid.classList.remove('opacity-0');
+              previewVid.classList.add('opacity-100');
+              if (playIcon) playIcon.classList.add('!opacity-0');
+            }
+          });
+          el.addEventListener('mouseenter', () => {
+            el.dataset.hovering = '1';
+            if (!previewVid.getAttribute('src')) previewVid.src = p.videoSrc;
+            previewVid.muted = true;
+            previewVid.play().catch(() => {});
+          });
+          el.addEventListener('mouseleave', () => {
+            el.dataset.hovering = '0';
+            previewVid.classList.add('opacity-0');
+            previewVid.classList.remove('opacity-100');
+            if (playIcon) playIcon.classList.remove('!opacity-0');
+            previewVid.pause();
+            previewVid.currentTime = 0;
+          });
+        }
+        el.addEventListener('contextmenu', e => e.preventDefault());
         el.addEventListener('click', () => openModal(p));
         grid.appendChild(el);
         observer.observe(el);
@@ -1258,6 +1285,11 @@
     /* ============ MODAL ============ */
     const modal = document.getElementById('modal');
     function openModal(p) {
+      document.querySelectorAll('.card-preview-video').forEach(v => {
+        v.pause();
+        v.classList.add('opacity-0');
+        v.classList.remove('opacity-100');
+      });
       document.getElementById('modalCategory').textContent = p.category.toUpperCase();
       document.getElementById('modalTitle').textContent = p.title;
       document.getElementById('modalDesc').textContent = p.description;
