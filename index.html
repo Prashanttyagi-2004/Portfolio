@@ -364,63 +364,6 @@
       }
     }
 
-    /* ── Custom cursor ── */
-    * {
-      cursor: none;
-    }
-
-    #cursor {
-      pointer-events: none;
-      position: fixed;
-      z-index: 9999;
-      top: 0;
-      left: 0;
-      width: 12px;
-      height: 12px;
-      background: #F97316;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      transition: transform 0.15s ease, opacity 0.3s ease;
-      mix-blend-mode: difference;
-    }
-
-    #cursor-ring {
-      pointer-events: none;
-      position: fixed;
-      z-index: 9998;
-      top: 0;
-      left: 0;
-      width: 36px;
-      height: 36px;
-      border: 1px solid rgba(249, 115, 22, 0.5);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      transition: transform 0.35s cubic-bezier(.16, .84, .44, 1), width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
-    }
-
-    #cursor.grow {
-      transform: translate(-50%, -50%) scale(3);
-      opacity: 0.4;
-    }
-
-    #cursor-ring.grow {
-      width: 60px;
-      height: 60px;
-      opacity: 0.3;
-    }
-
-    @media (hover:none) {
-
-      #cursor,
-      #cursor-ring {
-        display: none;
-      }
-
-      * {
-        cursor: auto;
-      }
-    }
-
     /* ── Loading screen ── */
     #loader {
       position: fixed;
@@ -481,10 +424,6 @@
 
 <body class="bg-ink text-bone antialiased">
 
-  <!-- ── Custom cursor ── -->
-  <div id="cursor"></div>
-  <div id="cursor-ring"></div>
-
   <!-- ── Cinematic loading screen ── -->
   <div id="loader">
     <div class="count-num" id="countNum">3</div>
@@ -508,7 +447,6 @@
         <a href="#work" class="navlink hover:text-bone">WORK</a>
         <a href="#about" class="navlink hover:text-bone">ABOUT</a>
         <a href="#experience" class="navlink hover:text-bone">EXPERIENCE</a>
-        <a href="#education" class="navlink hover:text-bone">EDUCATION</a>
         <a href="#skills" class="navlink hover:text-bone">SKILLS</a>
         <a href="#contact" class="navlink hover:text-bone">CONTACT</a>
       </nav>
@@ -529,7 +467,6 @@
       <a href="#work" class="mobile-link px-6 py-4 border-b border-line/60 hover:text-bone">WORK</a>
       <a href="#about" class="mobile-link px-6 py-4 border-b border-line/60 hover:text-bone">ABOUT</a>
       <a href="#experience" class="mobile-link px-6 py-4 border-b border-line/60 hover:text-bone">EXPERIENCE</a>
-      <a href="#education" class="mobile-link px-6 py-4 border-b border-line/60 hover:text-bone">EDUCATION</a>
       <a href="#skills" class="mobile-link px-6 py-4 border-b border-line/60 hover:text-bone">SKILLS</a>
       <a href="#contact" class="mobile-link px-6 py-4 text-orange">CONTACT</a>
     </div>
@@ -675,7 +612,7 @@
           expectations.
         </p>
 
-        <div class="grid grid-cols-3 gap-6 border-t border-line pt-8 mb-10">
+        <div class="grid grid-cols-3 gap-6 border-t border-line pt-8">
           <div>
             <div class="serif text-3xl text-orange">1+</div>
             <div class="eyebrow text-mute mt-1">YEARS EXP</div>
@@ -688,31 +625,6 @@
             <div class="serif text-3xl text-orange">8+</div>
             <div class="eyebrow text-mute mt-1">FORMATS</div>
           </div>
-        </div>
-
-        <div class="flex flex-wrap gap-x-8 gap-y-2 eyebrow text-mute border-t border-line pt-6">
-          <span class="flex items-center gap-2"><svg class="w-4 h-4 text-orange" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="1.8">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1116 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>GHAZIABAD, INDIA</span>
-          <a href="mailto:prashanttyagi.edit@gmail.com"
-            class="flex items-center gap-2 hover:text-orange transition-colors"><svg class="w-4 h-4 text-orange"
-              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="M3 7l9 6 9-6" />
-            </svg>PRASHANTTYAGI.EDIT@GMAIL.COM</a>
-              <a href="tel:+918318482637" class="flex items-center gap-2 hover:text-orange transition-colors"><svg
-                  class="w-4 h-4 text-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path
-                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-                </svg>+91 83184 82637</a>
-              <a href="https://www.linkedin.com/in/prashant-tyagi-923144327" target="_blank" rel="noopener"
-                class="flex items-center gap-2 hover:text-orange transition-colors"><svg class="w-4 h-4 text-orange"
-                  viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
-                  <circle cx="4" cy="4" r="2" />
-                </svg>LINKEDIN</a>
         </div>
       </div>
     </div>
@@ -787,34 +699,10 @@
     </div>
   </section>
 
-  <!-- ============ EDUCATION ============ -->
-  <section id="education" class="relative py-28 md:py-36 px-6 md:px-10 border-t border-line">
-    <div class="max-w-5xl mx-auto">
-      <div class="eyebrow text-orange mb-4 reveal">04 — EDUCATION</div>
-      <h2 class="serif text-4xl md:text-6xl font-light mb-16 reveal">Background.</h2>
-
-      <div class="grid sm:grid-cols-2 gap-8">
-        <div class="reveal p-7 rounded-sm border border-line bg-card/40">
-          <div class="eyebrow text-mute mb-3">MAY 2025</div>
-          <h3 class="serif text-xl mb-2">Diploma in 2D Graphics</h3>
-          <div class="text-orange text-sm mb-4">MAAC, Preet Vihar</div>
-          <p class="text-mute text-sm leading-relaxed">Course in Graphic Design & Video Editing, with a Motion Graphics
-            Certification.</p>
-        </div>
-        <div class="reveal reveal-delay-1 p-7 rounded-sm border border-line bg-card/40">
-          <div class="eyebrow text-mute mb-3">MARCH 2022</div>
-          <h3 class="serif text-xl mb-2">Senior Secondary (12th), CBSE</h3>
-          <div class="text-orange text-sm mb-4">Columbia Convent Institute, Morta</div>
-          <p class="text-mute text-sm leading-relaxed">Completed higher secondary education under the CBSE board.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ SKILLS ============ -->
   <section id="skills" class="relative py-28 md:py-36 border-t border-line overflow-hidden">
     <div class="max-w-7xl mx-auto px-6 md:px-10">
-      <div class="eyebrow text-orange mb-4 reveal">05 — SKILLS</div>
+      <div class="eyebrow text-orange mb-4 reveal">04 — SKILLS</div>
       <h2 class="serif text-4xl md:text-6xl font-light mb-16 reveal">What I bring.</h2>
     </div>
 
@@ -832,9 +720,9 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-3 gap-10 md:gap-8">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-10 md:gap-14">
       <div class="reveal">
-        <h3 class="eyebrow text-orange mb-6">TECHNICAL SKILLS</h3>
+        <h3 class="eyebrow text-orange mb-6">SOFTWARE &amp; TOOLS</h3>
         <div class="flex flex-wrap gap-2">
           <span
             class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Adobe
@@ -848,104 +736,29 @@
           <span
             class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Adobe
             Illustrator</span>
-          <span
-            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Video
-            Editing (Short & Long-Form)</span>
-          <span
-            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Color
-            Correction & Grading</span>
-          <span
-            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Audio
-            Editing</span>
-          <span
-            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Motion
-            Graphics</span>
         </div>
       </div>
       <div class="reveal reveal-delay-1">
-        <h3 class="eyebrow text-orange mb-6">SOFT SKILLS</h3>
+        <h3 class="eyebrow text-orange mb-6">CORE CAPABILITIES</h3>
         <div class="flex flex-wrap gap-2">
           <span
-            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Creativity
-            & Visual Storytelling</span>
+            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Short-Form
+            &amp; Reels Editing</span>
           <span
-            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Team
-            Leadership</span>
+            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Long-Form
+            &amp; Podcasts</span>
           <span
-            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Time
-            Management & Deadline Handling</span>
+            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Motion
+            Graphics</span>
           <span
-            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Communication
-            & Team Collaboration</span>
+            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Color
+            Correction &amp; Grading</span>
           <span
-            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Problem-Solving</span>
+            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Audio
+            &amp; Sound Design</span>
           <span
-            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Adaptability
-            & Learning Mindset</span>
-          <span
-            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Design
-            Principles (Layout, Typography, Color)</span>
-        </div>
-      </div>
-      <div class="reveal reveal-delay-2">
-        <h3 class="eyebrow text-orange mb-6">LANGUAGES</h3>
-        <div class="flex flex-wrap gap-2">
-          <span
-            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Hindi
-            — Fluent</span>
-          <span
-            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">English
-            — Intermediate</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WHY WORK WITH ME ============ -->
-  <section class="relative py-28 md:py-36 px-6 md:px-10 border-t border-line">
-    <div class="max-w-7xl mx-auto">
-      <div class="eyebrow text-orange mb-4 reveal">06 — WHY WORK WITH ME</div>
-      <h2 class="serif text-4xl md:text-6xl font-light mb-16 reveal">The edit is the argument.</h2>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="reveal card-tilt p-7 rounded-sm border border-line bg-card/40">
-          <svg class="w-6 h-6 text-orange mb-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.5">
-            <path d="M4 6h16M4 12h10M4 18h7" />
-          </svg>
-          <h3 class="serif text-xl mb-3">Creative Storytelling</h3>
-          <p class="text-mute text-sm leading-relaxed">I focus on creating videos that are not only visually appealing
-            but also engaging and purposeful.</p>
-        </div>
-        <div class="reveal reveal-delay-1 card-tilt p-7 rounded-sm border border-line bg-card/40">
-          <svg class="w-6 h-6 text-orange mb-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.5">
-            <circle cx="12" cy="12" r="8" />
-            <circle cx="12" cy="12" r="2.5" />
-          </svg>
-          <h3 class="serif text-xl mb-3">Attention to Detail</h3>
-          <p class="text-mute text-sm leading-relaxed">From pacing and transitions to sound and motion, I focus on the
-            details that improve the final video.</p>
-        </div>
-        <div class="reveal reveal-delay-2 card-tilt p-7 rounded-sm border border-line bg-card/40">
-          <svg class="w-6 h-6 text-orange mb-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.5">
-            <path
-              d="M17 20a4 4 0 00-10 0M12 12a4 4 0 100-8 4 4 0 000 8zM21 20a4 4 0 00-3-3.87M17.5 8.5a3 3 0 010 5.7" />
-          </svg>
-          <h3 class="serif text-xl mb-3">Team Experience</h3>
-          <p class="text-mute text-sm leading-relaxed">As a Senior Video Editor with part-time team lead experience, I
-            know how to collaborate effectively and manage creative workflows.</p>
-        </div>
-        <div class="reveal reveal-delay-3 card-tilt p-7 rounded-sm border border-line bg-card/40">
-          <svg class="w-6 h-6 text-orange mb-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.5">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 7v5l3.5 2" />
-          </svg>
-          <h3 class="serif text-xl mb-3">Reliable Delivery</h3>
-          <p class="text-mute text-sm leading-relaxed">I understand the importance of deadlines and managing multiple
-            projects efficiently.</p>
+            class="skill-tag px-4 py-2 rounded-full border border-line text-sm text-mute hover:border-orange hover:text-bone transition-colors">Brand
+            &amp; Event Campaigns</span>
         </div>
       </div>
     </div>
@@ -955,7 +768,7 @@
   <section id="contact" class="relative py-28 md:py-40 px-6 md:px-10 border-t border-line">
     <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16">
       <div class="reveal">
-        <div class="eyebrow text-orange mb-4">07 — CONTACT</div>
+        <div class="eyebrow text-orange mb-4">05 — CONTACT</div>
         <h2 class="serif text-5xl md:text-7xl font-light leading-[0.95] mb-8">Let's create<br>something<br><span
             class="italic text-mute">amazing.</span></h2>
         <p class="text-mute max-w-md leading-relaxed mb-10">Have a project in mind, a channel that needs a sharper edit,
@@ -1083,7 +896,7 @@
         behanceUrl: ""
       },
       {
-        id: 4, title: "Diwali Workshop ADV", category: "Short-Form Content", size: "normal",
+        id: 4, title: "Diwali Workshop ADV", category: "Social Media Reels", size: "normal",
         description: "A Diwali offer advertisement promoting a workshop product — warm festive styling and a direct-to-camera hook built for fast, high-energy delivery across social feeds.",
         thumbnail: "assets/thumbs/diwali-adv-thumb.jpg",
         videoSrc: "assets/videos/diwali-adv.mp4",
@@ -1104,14 +917,14 @@
         behanceUrl: "https://www.behance.net/gallery/251728157/Textile-Reel"
       },
       {
-        id: 7, title: "Independence Day ADV", category: "Short-Form Content", size: "normal",
+        id: 7, title: "Independence Day ADV", category: "Social Media Reels", size: "normal",
         description: "A Independence Day advertisement promoting a cosmetology course to unemployed women — patriotic motion graphics paired with an empowerment message for maximum impact.",
         thumbnail: "assets/thumbs/independence-reel-thumb.jpg",
         videoSrc: "assets/videos/independence-reel.mp4",
         behanceUrl: "https://www.behance.net/gallery/251727025/Occasional-ADV"
       },
       {
-        id: 8, title: "Cosmo Portfolio Reel", category: "LMS / Educational Content", size: "normal",
+        id: 8, title: "Cosmo Portfolio Reel", category: "Social Media Reels", size: "normal",
         description: "A cosmetology portfolio reel showcasing learners' styling work — clean portrait framing and smooth transitions built to highlight each look.",
         thumbnail: "assets/thumbs/cosmo-reel-thumb.jpg",
         videoSrc: "assets/videos/cosmo-reel.mp4",
@@ -1216,14 +1029,14 @@
         behanceUrl: ""
       },
       {
-        id: 25, title: "Why Worry About the Future? — Explainer", category: "Explainer Videos", size: "wide",
+        id: 25, title: "Why Worry About the Future? — Explainer", category: "Explainer & Micro Drama", size: "wide",
         description: "A narrative Hindi explainer video exploring future anxiety — edited with atmospheric B-roll, thoughtful pacing, selective color grading, and immersive sound design to support the voiceover.",
         thumbnail: "assets/thumbs/future-anxiety-explainer-thumb.jpg",
         videoSrc: "assets/videos/future-anxiety-explainer.mp4",
         behanceUrl: ""
       },
       {
-        id: 26, title: "Zero Credit Micro Drama", category: "Micro Drama", size: "tall",
+        id: 26, title: "Zero Credit Micro Drama", category: "Explainer & Micro Drama", size: "tall",
         description: "A vertical illustrated Hindi micro-drama — combining expressive character storytelling, dramatic pacing, crisp subtitles, and sound design built for high short-form retention.",
         thumbnail: "assets/thumbs/zero-credit-micro-drama-thumb.jpg",
         videoSrc: "assets/videos/zero-credit-micro-drama.mp4",
@@ -1447,17 +1260,6 @@
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();
-
-    /* ── Custom cursor ── */
-    const cur = document.getElementById('cursor');
-    const ring = document.getElementById('cursor-ring');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx + 'px'; cur.style.top = my + 'px'; });
-    (function animRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing); })();
-    document.querySelectorAll('a,button,[role="button"]').forEach(el => {
-      el.addEventListener('mouseenter', () => { cur.classList.add('grow'); ring.classList.add('grow'); });
-      el.addEventListener('mouseleave', () => { cur.classList.remove('grow'); ring.classList.remove('grow'); });
-    });
 
     /* ── Cinematic loader (plays once per session) ── */
     (function () {
