@@ -997,8 +997,9 @@
         <div id="modalVideo"
           class="w-full min-h-[320px] md:min-h-[420px] max-h-[70vh] flex items-center justify-center bg-ink border border-line rounded-sm mb-8 bg-center bg-cover relative overflow-hidden">
           <div id="modalVideoOverlay" class="absolute inset-0 bg-ink/40"></div>
-          <video id="modalVideoPlayer" class="hidden max-h-[70vh] w-auto max-w-full relative z-10" controls
-            playsinline></video>
+          <video id="modalVideoPlayer" class="hidden max-h-[70vh] w-auto max-w-full relative z-10 select-none" controls
+            controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false;"
+            ondragstart="return false;" playsinline></video>
         </div>
         <div id="modalCategory" class="eyebrow text-orange mb-3"></div>
         <h3 id="modalTitle" class="serif text-3xl mb-4"></h3>
@@ -1305,6 +1306,7 @@
     }
     document.getElementById('modalClose').addEventListener('click', closeModal);
     document.getElementById('modalOverlay').addEventListener('click', closeModal);
+    document.getElementById('modalVideo').addEventListener('contextmenu', e => e.preventDefault());
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
     /* ============ TOP SCRUB BAR + TIMECODE ============ */
